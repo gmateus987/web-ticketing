@@ -2,6 +2,11 @@ FROM php:8.4.27-fpm
 
 ARG APP_VERSION=dev
 ENV APP_VERSION=${APP_VERSION}
+
+ARG ERROR_FOLDER=/var/log/error
+ENV ERROR_FOLDER=${ERROR_FOLDER}
+RUN mkdir ${ERROR_FOLDER}
+
 WORKDIR /var/www/html
 
 RUN apt-get update
@@ -23,4 +28,5 @@ RUN curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local
 RUN pecl install redis-6.3.0 \
     && docker-php-ext-enable redis
 
+RUN chown www-data:www-data ${ERROR_FOLDER} && chmod 755 -R ${ERROR_FOLDER}
 RUN apt-get clean && rm -rf /var/lib/apt/lists/*
