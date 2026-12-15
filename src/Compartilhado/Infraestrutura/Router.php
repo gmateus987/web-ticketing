@@ -25,7 +25,11 @@ class Router
 
     public static function standardizeRoute(string $path): string
     {
-        return rtrim($path, '/');
+        if ($path !== '/') {
+            return rtrim($path, '/');
+        }
+
+        return $path;
     }
 
     private function checkRoute(string $url, string $method, array $params)
@@ -33,31 +37,29 @@ class Router
         $allowedMethods = [];
 
         foreach (self::$routes as $route) {
-            preg_match_all('/\{(\w+)\}/', $route[1], $names);
-            $pattern = preg_replace('/\{\w+\}/', '([0-9]+)', $route[1]);
+            preg_match_all('/\{(\w+)\}/', $route[0], $names);
+            $pattern = preg_replace('/\{\w+\}/', '([0-9]+)', $route[0]);
 
             if (!preg_match('@^' . $pattern . '$@', $url, $matches)) {
                 continue;
             }
 
-            $allowedMethods[] = $route[2];
-
-            if ($route[2] !== $method) {
+            if ($route[1] !== $method) {
                 continue;
             }
+            $allowedMethods[] = $route[1];
+            $methods = explode('@', $route[2]);
 
             array_shift($matches);
 
             return new ResolveRoute(
-                Response::STATUS_CODE_OK,
-                $route[1],
+                [],
                 array_combine($names[1], $matches) ?? [],
-                []
+                $methods
             );
         }
 
         return new ResolveRoute(
-            empty($allowedMethods) ? Response::STATUS_CODE_NOT_ALLOWED : Response::STATUS_CODE_NOT_FOUND,
             null,
             [],
             $allowedMethods
@@ -92,6 +94,5 @@ class Router
     {
         self::create($path, Request::METHOD_DELETE, $action);
     }
-    
     
 }
