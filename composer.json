@@ -11,5 +11,8 @@
             "email": "mateus.gomes@ipeweb.com.br"
         }
     ],
-    "require": {}
+    "require": {},
+    "require-dev": {
+        "phpstan/phpstan": "^2.4"
+    }
 }

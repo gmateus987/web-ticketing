@@ -11,6 +11,8 @@ services:
         container_name: web-ticketing
         networks:
             - nginx_network
+        extra_hosts:
+            - "host.docker.internal:host-gateway"
 
     nginx:
         image: nginx

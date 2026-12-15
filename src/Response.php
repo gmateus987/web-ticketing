@@ -21,16 +21,9 @@ class Response
         return $this;
     }
 
-    public function handle(?string $body): self
+    public function handle(?array $body): self
     {
-        $response = $body;
-
-        if (empty($body)) {
-            $response = json_encode(['message' => 'Not Found']);
-            return $this->createResponse(self::STATUS_CODE_NOT_FOUND, $response);
-        }
-
-        return $this->createResponse(self::STATUS_CODE_OK, $response);
+        return $this->createResponse((int) $body['status'], $body['data']);
     }
 
     public function getStatusCode(): int
@@ -42,7 +35,8 @@ class Response
     {
         $viableStatusCode = [
             self::STATUS_CODE_OK,
-            self::STATUS_CODE_NOT_FOUND
+            self::STATUS_CODE_NOT_FOUND,
+            self::STATUS_CODE_NOT_ALLOWED
         ];
 
         if (in_array($this->status, $viableStatusCode)) {
