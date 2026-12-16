@@ -2,6 +2,7 @@
 declare(strict_types=1);
 namespace App;
 
+use App\Compartilhado\Infraestrutura\Container;
 use App\Compartilhado\Infraestrutura\ResolveRoute;
 use Closure;
 use App\Response;
@@ -9,7 +10,7 @@ use App\Response;
 class Kernel
 {
     public function __construct(
-        private Response $response,
+        private Container $container,
         private Closure $error,
         private string $version
     ) {}
@@ -23,10 +24,9 @@ class Kernel
         ];
 
         if ($this->checkAuthorizedStatusCode($statusCode)) {
-            [$class, $method] = $route->methods;
-            $instance = new $class();
-            $match = $route->param;
-            $data = $instance->$method(...$match);
+            [$instance, $action] = $this->getInstance($route);
+            $params = $route->param;
+            $data = $instance->$action(...$params);
             $body['data'] = !empty($data) ? json_encode($data) : '';
             $body['status'] = !empty($data) ? $body['status'] : Response::STATUS_CODE_NOT_FOUND;
         }
@@ -36,16 +36,20 @@ class Kernel
 
     private function verifyStatusCode(ResolveRoute $route): int
     {
-        if (empty($route->methods)) {
-            return Response::STATUS_CODE_NOT_ALLOWED;
-        }
-
-        if (!class_exists($route->methods[0])) {
+        if (
+            empty($route->actions[0]) ||
+            !class_exists($route->actions[0])
+        ) {
             return Response::STATUS_CODE_NOT_FOUND;
         }
 
-        $instance = new $route->methods[0]();
-        if (!method_exists($instance, $route->methods[1])) {
+        if (!\in_array($route->method, $route->allowedMethods)) {
+            return Response::STATUS_CODE_NOT_ALLOWED;
+        }
+
+        [$instance, $action] = $this->getInstance($route);
+            
+        if (!method_exists($instance, $action)) {
             return Response::STATUS_CODE_NOT_FOUND;
         }
 
@@ -60,6 +64,15 @@ class Kernel
 
         return \in_array($status, $authorizedStatus);
     }
+
+    private function getInstance(ResolveRoute $route): array
+    {
+        [$class, $action] = $route->actions;
+        $instance = $this->container->make($class);
+
+        return [$instance, $action];
+    }
+    
     
     
 }

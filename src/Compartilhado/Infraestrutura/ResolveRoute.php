@@ -5,8 +5,9 @@ namespace App\Compartilhado\Infraestrutura;
 final readonly class ResolveRoute
 {
     public function __construct(
-        public ?array $action,
+        public ?string $method,
         public array $param,
-        public array $methods
+        public array $actions,
+        public ?array $allowedMethods
     ) {}
 }

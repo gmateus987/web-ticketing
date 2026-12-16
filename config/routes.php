@@ -7,9 +7,9 @@ use App\Catalogo\Aplicacao\MostrarHome;
 use App\Catalogo\Aplicacao\MostrarSessao;
 use App\Compartilhado\Infraestrutura\Router;
 
-Router::get('/', MostrarHome::class . '@index');
-// Router::get('/saude', 'HealthController@index');
-Router::get('/eventos', ListarEventos::class . '@index');
-Router::get('/eventos/{id}', MostrarEvento::class . '@index');
-Router::get('/sessoes', ListarSessoes::class . '@index');
-Router::get('/sessoes/{id}', MostrarSessao::class . '@index');
+Router::get('/', MostrarHome::class . '@execute');
+// Router::get('/saude', 'HealthController@execute');
+Router::get('/eventos', ListarEventos::class . '@execute');
+Router::get('/eventos/{id}', MostrarEvento::class . '@execute');
+Router::get('/sessoes', ListarSessoes::class . '@execute');
+Router::get('/sessoes/{id}', MostrarSessao::class . '@execute');
