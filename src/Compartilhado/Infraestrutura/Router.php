@@ -44,11 +44,11 @@ class Router
                 continue;
             }
 
+            $allowedMethods[] = $route[1];
+            $actions = explode('@', $route[2]);
             if ($route[1] !== $method) {
                 continue;
             }
-            $allowedMethods[] = $route[1];
-            $actions = explode('@', $route[2]);
 
             array_shift($matches);
 
@@ -58,20 +58,14 @@ class Router
                 );
 
 
+        }
             return new ResolveRoute(
                 $method,
                 $params,
                 $actions,
                 $allowedMethods
             );
-        }
 
-        return new ResolveRoute(
-            null,
-            [],
-            [],
-            $allowedMethods
-        );
     }
 
     private static function create(string $path, string $action, string $method): void
