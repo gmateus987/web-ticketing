@@ -6,7 +6,7 @@ use App\Catalogo\Dominio\Evento;
 
 class MostrarHome
 {
-    public function index()
+    public function execute()
     {
         return 'Oi';
     }

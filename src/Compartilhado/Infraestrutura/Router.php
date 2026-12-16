@@ -48,19 +48,27 @@ class Router
                 continue;
             }
             $allowedMethods[] = $route[1];
-            $methods = explode('@', $route[2]);
+            $actions = explode('@', $route[2]);
 
             array_shift($matches);
 
+            $params = array_map(
+                    fn($param) => is_numeric($param) ? (int) $param : $param,
+                    array_combine($names[1], $matches)
+                );
+
+
             return new ResolveRoute(
-                [],
-                array_combine($names[1], $matches) ?? [],
-                $methods
+                $method,
+                $params,
+                $actions,
+                $allowedMethods
             );
         }
 
         return new ResolveRoute(
             null,
+            [],
             [],
             $allowedMethods
         );

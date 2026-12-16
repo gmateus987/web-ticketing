@@ -2,6 +2,7 @@
 declare(strict_types=1);
 namespace App;
 
+use App\Compartilhado\Infraestrutura\Container;
 use App\Compartilhado\Infraestrutura\Router;
 use App\Kernel;
 use Throwable;
@@ -13,20 +14,22 @@ class Bootstrap
         require_once dirname(__DIR__) . '/config/routes.php';
     }
 
-    public static function run(): void {
+    public static function run(Request $request, Container $container): void {
         self::getRoutes();
         $version = getenv('APP_VERSION') ?? 'dev';
         $kernel = new Kernel(
-            new Response(),
+            $container,
             fn(Throwable $exception) => self::logError($exception),
             $version
         );
 
+        
+
         (new Response())->handle(
             $kernel->handle(
                 (new Router())->dispatch(
-                    $_SERVER['REQUEST_URI'] ?? '/',
-                    $_SERVER['REQUEST_METHOD'] ?? 'GET'
+                    $request->getPath(),
+                    $request->getMethod()
                 )
             )
         )->send();

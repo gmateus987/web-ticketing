@@ -11,25 +11,33 @@ class Request
 
     public function __construct(
         private string $path,
-        private array $queryParams
+        private array $queryParams,
+        private string $method
     ) {}
 
-    public function get(): string {
+    public function getPath(): string {
         return $this->path;
     }
 
-    public function getParams()
+    public function getParams(): array
     {
         return $this->queryParams;
+    }
+
+    public function getMethod(): string
+    {
+        return $this->method;
     }
 
     public static function watch(array $server): self {
         $uri = $server['REQUEST_URI'] ?? '/';
         $query = $server['QUERY_STRING'] ?? '';
+        $method = $server['REQUEST_METHOD'] ?? 'GET';
+
         $path = explode('?', $uri, 2);
         parse_str($query, $params);
 
-        return new self($path[0], $params);
+        return new self($path[0], $params, $method);
     }
     
     
