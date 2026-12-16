@@ -32,7 +32,7 @@ class EventoFactory implements Factory
     {
         $names = self::$names;
         $randNum = rand(1, \count($names));
-        $randId = rand(1, 100);
+        $randId = rand(1, 4);
         return ['id' => $randId, 'name' => $names[$randNum -1]];
     }
     

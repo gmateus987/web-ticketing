@@ -14,10 +14,11 @@ use App\Request;
 require_once __DIR__.'/../vendor/autoload.php';
 
 $container = new Container();
-$container->bind(ListarEventos::class,  fn() => new ListarEventos(new EventosEmMemoria()));
-$container->bind(ListarSessoes::class,  fn() => new ListarSessoes(new EventosEmMemoria()));
-$container->bind(MostrarEvento::class,  fn() => new MostrarEvento(new EventosEmMemoria()));
-$container->bind(MostrarSessao::class,  fn() => new MostrarSessao(new EventosEmMemoria()));
+$memoryEvents = new EventosEmMemoria();
+$container->bind(ListarEventos::class,  fn() => new ListarEventos($memoryEvents));
+$container->bind(ListarSessoes::class,  fn() => new ListarSessoes($memoryEvents));
+$container->bind(MostrarEvento::class,  fn() => new MostrarEvento($memoryEvents));
+$container->bind(MostrarSessao::class,  fn() => new MostrarSessao($memoryEvents));
 $container->bind(MostrarHome::class,    fn() => new MostrarHome());
 
 Bootstrap::run(Request::watch($_SERVER), $container);
