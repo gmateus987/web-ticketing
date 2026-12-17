@@ -5,7 +5,7 @@ namespace App\Catalogo\Infraestrutura\Factories;
 use App\Catalogo\Dominio\Sessao;
 use App\Catalogo\Dominio\StatusDaSessao;
 use App\Catalogo\Infraestrutura\Factories\SetorFactory;
-use DateTime;
+use DateTimeImmutable;
 
 class SessaoFactory implements Factory
 {
@@ -36,7 +36,7 @@ class SessaoFactory implements Factory
         $dates = self::$dateTimes;
         $randNum = rand(1, \count($dates));
         $randId = rand(1, 2);
-        return ['id' => $randId, 'date' => new DateTime($dates[$randNum -1]), 'status' => self::getRandomStatus()];
+        return ['id' => $randId, 'date' => new DateTimeImmutable($dates[$randNum -1]), 'status' => self::getRandomStatus()];
     }
 
     public static function getRandomStatus(): StatusDaSessao

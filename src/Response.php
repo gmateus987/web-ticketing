@@ -43,12 +43,12 @@ class Response
             header(self::CONTENT_TYPE_JSON);
             http_response_code($this->status);
 
-            echo $this->body;
+            echo htmlspecialchars($this->body);
             return;
         }
 
         header(self::CONTENT_TYPE_HTML);
         http_response_code(self::STATUS_CODE_SERVER_ERROR);
-        echo 'Internal Server Error';
+        echo htmlspecialchars('Internal Server Error');
     }
 }
